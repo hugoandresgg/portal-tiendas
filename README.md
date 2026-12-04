@@ -18,12 +18,11 @@ El portal debe:
 
 1. Leer las tiendas del archivo `datos/tiendas.xlsx` de este repositorio.
 2. Mostrar las tiendas en una página que se pueda usar bien desde el celular.
-3. Dejar que la persona encuentre las tiendas de su ciudad.
+3. Tener un filtro por ciudad, desplegable o con autocompletar, que solo ofrezca las ciudades que tienen tiendas para mostrar.
 4. Tener en cada tienda una acción de "Cómo llegar" que abra la navegación hasta allá.
 
 ## Las reglas
 
-- **Solo su ciudad.** La visitante ve las tiendas de su ciudad, nunca el listado completo de todas las ciudades. Cómo lo resuelves en `localhost` es decisión tuya; cuéntanos por qué.
 - **La marca.** Usa la paleta de `marca/colores.md` y respeta el papel de cada color. Fondo blanco.
 - **Que no parezca una plantilla.** Queremos ver criterio de diseño propio, no la página genérica que entrega una IA sin dirección.
 - **Los datos vienen como vienen.** Las tiendas del Excel son ficticias, pero el archivo trae las imperfecciones de una exportación de verdad. Decide qué hacer con ellas y déjalo escrito.
