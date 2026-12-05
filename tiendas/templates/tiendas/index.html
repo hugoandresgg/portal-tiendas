@@ -1,0 +1,73 @@
+{% load static %}<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dónde comprar La Poción</title>
+  <meta name="description" content="Encuentra la tienda La Poción más cercana y llega con un toque.">
+  <meta name="theme-color" content="#5C0F8B">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{% static 'tiendas/portal.css' %}">
+  <script src="{% static 'tiendas/portal.js' %}" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="hero">
+  <p class="brand">La Poción</p>
+  <h1>¿Dónde encuentro<br>mi poción?</h1>
+  <p class="lead">Elige tu ciudad y llega a la tienda más cercana.</p>
+</header>
+
+<main>
+  <form class="finder" method="get" action="{% url 'tiendas:index' %}" id="finder">
+    <label for="ciudad">Ciudad</label>
+    <div class="select">
+      <select id="ciudad" name="ciudad">
+        <option value="">Todas las ciudades</option>
+        {% for c in ciudades %}
+        <option value="{{ c.slug }}"{% if c.slug == ciudad_activa %} selected{% endif %}>{{ c.nombre }} ({{ c.total }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <noscript><button class="btn btn-ghost" type="submit">Ver tiendas</button></noscript>
+  </form>
+
+  <p class="count" id="count" role="status" aria-live="polite">
+    <span id="count-n">{{ total }}</span> <span id="count-label">{% if total == 1 %}tienda{% else %}tiendas{% endif %}</span>
+  </p>
+
+  {% regroup tiendas by ciudad_slug as grupos %}
+  {% for grupo in grupos %}
+  <section class="city" data-city="{{ grupo.grouper }}"{% if ciudad_activa and ciudad_activa != grupo.grouper %} hidden{% endif %}>
+    <h2>{{ grupo.list.0.ciudad }}</h2>
+    <ul class="stores">
+      {% for t in grupo.list %}
+      <li class="store">
+        <h3>{{ t.nombre }}</h3>
+        <p class="row"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>{{ t.direccion }}</span></p>
+        {% if t.horario %}<p class="row row-data"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span>{{ t.horario }}</span></p>{% endif %}
+        {% if t.observaciones %}<p class="row row-note"><svg class="ico" aria-hidden="true"><use href="#i-note"/></svg><span>{{ t.observaciones }}</span></p>{% endif %}
+        <div class="actions">
+          <a class="btn btn-main" href="{{ t.maps_url }}" target="_blank" rel="noopener noreferrer">Cómo llegar <svg class="ico" aria-hidden="true"><use href="#i-go"/></svg><span class="sr">a {{ t.nombre }}</span></a>
+          {% if t.telefono %}<a class="btn btn-ghost" href="tel:{{ t.telefono_tel }}"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>{{ t.telefono }}</a>{% endif %}
+        </div>
+        {% if not t.ubicacion_exacta %}<p class="aside">Te llevamos por la dirección: esta tienda aún no tiene ubicación exacta en el mapa.</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% empty %}
+  <p class="empty">Por ahora no hay tiendas para mostrar.</p>
+  {% endfor %}
+</main>
+
+<footer><p>La Poción · Horarios y teléfonos pueden cambiar; confirma antes de ir.</p></footer>
+</body>
+</html>
